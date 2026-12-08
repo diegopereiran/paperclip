@@ -14,6 +14,8 @@ permissions:
 jobs:
   ci:
     if: github.event.action != 'labeled' || github.event.label.name == 'profile-ci' || github.event.label.name == 'full-ci'
-    # Master requires CODEOWNERS review for .github/**, including this workflow.
-    # The AWS runner group permits pr-trusted.yml@refs/heads/master.
-    uses: paperclipai/paperclip/.github/workflows/pr-trusted.yml@master
+    # Fork: pinned to the release commit this queue is based on (v2026.1207.0,
+    # 89c6e38ad), so the trusted workflow matches this tree's scripts. Upstream
+    # master's pr-trusted.yml moves ahead of the release and can call scripts this
+    # tree does not have. Move the pin at the next rebase onto a release.
+    uses: paperclipai/paperclip/.github/workflows/pr-trusted.yml@89c6e38ad182962d6deb99f58580b822131316f2
